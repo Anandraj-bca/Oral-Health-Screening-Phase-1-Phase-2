@@ -1,0 +1,222 @@
+/* Sample Editorial Map & Floating Wordings Styles */
+
+.vm-dot-editorial {
+  background: linear-gradient(135deg, #f4c8cc 0%, #f6f2c5 50%, #c3e2ba 100%);
+  border: 1.5px solid #64748b;
+}
+
+.ocean-stage {
+  background: #cbe9f7 !important;
+  padding: 0 !important;
+  min-height: 520px !important;
+}
+
+.sample-map-page #tn-dental-map {
+  max-height: 625px;
+}
+
+.sample-map-page .map-zoom-controls {
+  top: auto;
+  right: auto;
+  bottom: 14px;
+  left: 14px;
+}
+
+.neighbor-state-label {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: 700;
+  fill: #1e293b;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  opacity: 0.88;
+}
+
+/* District polygons in editorial sample */
+.sample-map-page .district-path {
+  fill: var(--district-fill, var(--map-pastel-base));
+  stroke: #475569;
+  stroke-width: 1.15;
+  transition: fill 0.22s ease, stroke 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+}
+
+.sample-map-page .district-group:hover .district-path,
+.sample-map-page .district-group:focus-visible .district-path,
+.sample-map-page .district-group.is-table-hovered .district-path {
+  fill: var(--district-fill, var(--map-pastel-base));
+  filter: brightness(0.93) saturate(1.12);
+  stroke: #0f172a;
+  stroke-width: 2.1;
+}
+
+.sample-map-page .district-group.is-selected .district-path {
+  fill: var(--district-fill, var(--map-pastel-base));
+  filter: url(#district-glow) brightness(0.95) saturate(1.16);
+  stroke: #0f172a;
+  stroke-width: 2.6;
+}
+
+.sample-map-page .district-group.is-dimmed .district-path {
+  fill: var(--district-fill, var(--map-pastel-base));
+  opacity: 0.34;
+}
+
+/* ==================== Little Floating Map Wordings ==================== */
+@keyframes floatLabel {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.8px);
+  }
+}
+
+.floating-label-wrap {
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.floating-label-bob {
+  animation: floatLabel 3.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.floating-label-wrap.is-hovered,
+.floating-label-wrap.is-active {
+  transform: translateY(-4px) scale(1.07);
+}
+
+.floating-label-wrap.is-dimmed {
+  opacity: 0.28;
+}
+
+.float-pill-card {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: rgba(15, 23, 42, 0.18);
+  stroke-width: 0.9;
+  filter: url(#label-float-shadow);
+  transition: fill 0.18s ease, stroke 0.18s ease;
+}
+
+.floating-label-wrap.is-active .float-pill-card {
+  fill: #0f172a;
+  stroke: #0f172a;
+  filter: url(#label-float-active);
+}
+
+.floating-label-wrap.is-hovered .float-pill-card {
+  fill: #ffffff;
+  stroke: #0f172a;
+  stroke-width: 1.25;
+  filter: url(#label-float-active);
+}
+
+.float-name-text {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 9.8px;
+  font-weight: 800;
+  fill: #0f172a;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.float-name-text.is-compact {
+  font-size: 8.6px;
+}
+
+.floating-label-wrap.is-active .float-name-text {
+  fill: #ffffff;
+}
+
+.float-sub-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.4px;
+  font-weight: 700;
+  fill: #334155;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.floating-label-wrap.is-active .float-sub-text {
+  fill: #cbd5e1;
+}
+
+.coastal-leader-line {
+  stroke: #334155;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2.5;
+  fill: none;
+  opacity: 0.85;
+}
+
+.coastal-anchor-dot {
+  fill: #0f172a;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+/* UT Floating Cards on Ocean */
+.sample-map-page .ut-unit-group {
+  cursor: pointer;
+}
+
+.sample-map-page .ut-card-rect {
+  fill: rgba(255, 255, 255, 0.95);
+  stroke: #475569;
+  stroke-width: 1.25;
+  filter: url(#label-float-shadow);
+}
+
+.sample-map-page .ut-unit-group:hover .ut-card-rect,
+.sample-map-page .ut-unit-group.is-selected .ut-card-rect {
+  fill: #ffffff;
+  stroke: #0f172a;
+  stroke-width: 2;
+  filter: url(#label-float-active);
+}
+
+.sample-map-page .ut-card-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 10.5px;
+  fill: #0f172a;
+}
+
+.sample-map-page .ut-card-sub {
+  font-size: 8.2px;
+  fill: #334155;
+}
+
+.sample-map-page .ut-connector {
+  stroke: #334155;
+  stroke-width: 1.3;
+  stroke-dasharray: 3 2.5;
+}
+
+.sample-map-page .ut-anchor-dot {
+  fill: #0f172a;
+}
+
+/* Bottom Legend Swatches */
+.swatch-editorial {
+  background: linear-gradient(135deg, #f4c8cc 0%, #f6f2c5 48%, #c3e2ba 100%);
+  border-color: #64748b;
+}
+
+.swatch-ocean {
+  background: #cbe9f7;
+  border-color: #64748b;
+}
+
+body[data-view="phase1"] .swatch-editorial {
+  background: #f5ecd7;
+  border-color: #b59457;
+}
+
+body[data-view="phase2"] .swatch-editorial {
+  background: #eae4fa;
+  border-color: #8a71c9;
+}
