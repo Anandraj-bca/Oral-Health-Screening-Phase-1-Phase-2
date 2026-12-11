@@ -388,47 +388,49 @@
           </div>
         </section>
 
-        <!-- Bottom Analytics Row: Top 5 Bars + Student Donut + Quick Table -->
+        <!-- Bottom Analytics Row: Left Pair aligns under Map, Quick Table aligns under Phase 1 & 2 -->
         <section class="bottom-analytics-row" aria-label="Charts and Quick Comparison">
-          <!-- Top 5 Districts Bar Chart -->
-          <div class="card chart-card">
-            <div class="card-head">
-              <h3 id="top5-title">District-wise Screening (Top 5)</h3>
-              <span class="card-tag">Click bar</span>
-            </div>
-            <div class="top5-bars" id="top5-bars"></div>
-          </div>
-
-          <!-- Student Coverage Donut -->
-          <div class="card chart-card">
-            <div class="card-head">
-              <h3>Student Coverage by Phase</h3>
-            </div>
-            <div class="donut-layout">
-              <div class="donut-wrap">
-                <svg viewBox="0 0 140 140" class="donut-svg">
-                  <circle cx="70" cy="70" r="52" fill="none" stroke="#f1f5f9" stroke-width="18" />
-                  <circle cx="70" cy="70" r="52" fill="none" stroke="#0d9488" stroke-width="18" id="donut-arc-p1" stroke-dasharray="240 327" stroke-dashoffset="0" transform="rotate(-90 70 70)" />
-                  <circle cx="70" cy="70" r="52" fill="none" stroke="#f59e0b" stroke-width="18" id="donut-arc-p2" stroke-dasharray="87 327" stroke-dashoffset="-240" transform="rotate(-90 70 70)" />
-                </svg>
-                <div class="donut-center">
-                  <strong id="donut-total">4,18,473</strong>
-                  <span>Students</span>
-                </div>
+          <div class="bottom-left-pair">
+            <!-- Top 5 Districts Bar Chart -->
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3 id="top5-title">District-wise Screening (Top 5)</h3>
+                <span class="card-tag">Click bar</span>
               </div>
-              <div class="donut-legend">
-                <div class="dl-item">
-                  <span class="dl-dot dl-p1"></span>
-                  <div>
-                    <strong>Phase 1</strong>
-                    <small id="dl-p1-val">3,08,106 (73.6%)</small>
+              <div class="top5-bars" id="top5-bars"></div>
+            </div>
+
+            <!-- Student Coverage Donut -->
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Student Coverage by Phase</h3>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 140 140" class="donut-svg">
+                    <circle cx="70" cy="70" r="52" fill="none" stroke="#f1f5f9" stroke-width="18" />
+                    <circle cx="70" cy="70" r="52" fill="none" stroke="#0d9488" stroke-width="18" id="donut-arc-p1" stroke-dasharray="240 327" stroke-dashoffset="0" transform="rotate(-90 70 70)" />
+                    <circle cx="70" cy="70" r="52" fill="none" stroke="#f59e0b" stroke-width="18" id="donut-arc-p2" stroke-dasharray="87 327" stroke-dashoffset="-240" transform="rotate(-90 70 70)" />
+                  </svg>
+                  <div class="donut-center">
+                    <strong id="donut-total">4,18,473</strong>
+                    <span>Students</span>
                   </div>
                 </div>
-                <div class="dl-item">
-                  <span class="dl-dot dl-p2"></span>
-                  <div>
-                    <strong>Phase 2</strong>
-                    <small id="dl-p2-val">1,10,367 (26.4%)</small>
+                <div class="donut-legend">
+                  <div class="dl-item">
+                    <span class="dl-dot dl-p1"></span>
+                    <div>
+                      <strong>Phase 1</strong>
+                      <small id="dl-p1-val">3,08,106 (73.6%)</small>
+                    </div>
+                  </div>
+                  <div class="dl-item">
+                    <span class="dl-dot dl-p2"></span>
+                    <div>
+                      <strong>Phase 2</strong>
+                      <small id="dl-p2-val">1,10,367 (26.4%)</small>
+                    </div>
                   </div>
                 </div>
               </div>

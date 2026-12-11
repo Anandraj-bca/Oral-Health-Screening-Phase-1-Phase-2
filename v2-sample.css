@@ -1320,17 +1320,25 @@ body[data-view="phase2"] .map-mode-badge {
 /* ==================== Bottom Analytics Row ==================== */
 .bottom-analytics-row {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 0.98fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.bottom-left-pair {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
   align-items: stretch;
 }
 
 .chart-card {
   min-width: 0;
-  padding: 14px 16px;
+  padding: 13px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   overflow: hidden;
 }
 
@@ -1338,19 +1346,21 @@ body[data-view="phase2"] .map-mode-badge {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .card-head h3 {
   margin: 0;
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .card-tag {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 600;
   color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .top5-bars {
@@ -1405,7 +1415,7 @@ body[data-view="phase2"] .map-mode-badge {
 .donut-layout {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-evenly;
   gap: 10px;
   flex: 1;
   min-width: 0;
@@ -1413,8 +1423,8 @@ body[data-view="phase2"] .map-mode-badge {
 
 .donut-wrap {
   position: relative;
-  width: 114px;
-  height: 114px;
+  width: 100px;
+  height: 100px;
   flex-shrink: 0;
 }
 
@@ -1434,8 +1444,8 @@ body[data-view="phase2"] .map-mode-badge {
 }
 
 .donut-center strong {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.96rem;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.85rem;
   font-weight: 800;
 }
 
@@ -2063,6 +2073,7 @@ h3,
     justify-content: center;
   }
   .phase-cards-grid,
+  .bottom-left-pair,
   .reports-placeholder-grid {
     grid-template-columns: 1fr;
   }
@@ -2166,13 +2177,13 @@ h3,
   animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 
-.is-intro-playing .bottom-analytics-row > .card:nth-child(1) {
+.is-intro-playing .bottom-left-pair > .card:nth-child(1) {
   animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
 }
-.is-intro-playing .bottom-analytics-row > .card:nth-child(2) {
+.is-intro-playing .bottom-left-pair > .card:nth-child(2) {
   animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
 }
-.is-intro-playing .bottom-analytics-row > .card:nth-child(3) {
+.is-intro-playing .bottom-analytics-row > .quick-table-card {
   animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
 }
 
