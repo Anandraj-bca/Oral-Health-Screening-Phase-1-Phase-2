@@ -7,468 +7,614 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="v2-sample.css" />
 </head>
-<body data-view="all">
-  <div class="dashboard-shell">
-    <!-- Institutional Header -->
-    <header class="top-header">
-      <div class="brand-cluster">
-        <div class="brand-logo-slot" id="brand-logo-slot" title="Logo slot (ready for additional logos)">
-          <div class="brand-logo-wrap">
-            <img src="assets/ncb-logo.png" alt="Narcotics Control Bureau India Logo" class="brand-logo" />
-          </div>
+<body data-view="all" data-page="dashboard">
+  <div class="app-frame">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-wrap" title="NCB India Crest">
+          <img src="assets/ncb-logo.png" alt="Narcotics Control Bureau India Logo" class="sidebar-logo" />
         </div>
-        <div class="brand-divider" aria-hidden="true"></div>
-        <div class="title-block">
-          <div class="eyebrow-row">
-            <span class="org-pill">Tamil Nadu Initiative</span>
-            <span class="scope-text">Oral Health Screening Phase 1 &amp; Oral Health Screening Phase 2</span>
-          </div>
-          <h1>Tamil Nadu | Oral Health Screening Phase 1 &amp; Phase 2</h1>
-          <p class="subtitle">
-            Interactive statewide coverage across <strong>38 Tamil Nadu Districts</strong>
-            and <strong>2 UT Units</strong> (Puducherry &amp; Karaikal).
-          </p>
+        <div class="sidebar-brand-text">
+          <span class="sb-title">Tamil Nadu</span>
+          <span class="sb-sub">Oral Health Screening</span>
         </div>
       </div>
 
-      <div class="header-metrics" aria-label="Statewide Combined Totals">
-        <div class="metric-pill metric-pill-primary">
-          <span class="metric-value count-anim" id="hdr-total-schools" data-target="790">0</span>
-          <span class="metric-label">Total Schools Screened</span>
-          <span class="metric-sub" id="hdr-schools-sub">547 Phase 1 + 243 Phase 2</span>
-        </div>
-        <div class="metric-pill metric-pill-teal">
-          <span class="metric-value count-anim" id="hdr-total-students" data-target="418473">0</span>
-          <span class="metric-label">Students Screened</span>
-          <span class="metric-sub" id="hdr-students-sub">3,08,106 P1 + 1,10,367 P2</span>
-        </div>
-        <div class="metric-pill metric-pill-slate">
-          <span class="metric-value count-anim" id="hdr-universe-schools" data-target="2002">0</span>
-          <span class="metric-label">Total Schools in Districts</span>
-          <span class="metric-sub" id="hdr-units-sub">40 Mapped Units &bull; 27 Colleges</span>
-        </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-nav="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="districts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Districts</span>
+          <span class="nav-count">40</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="colleges">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Dental Colleges</span>
+          <span class="nav-count">27</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="schools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Schools</span>
+          <span class="nav-count">790</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="timeline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Timeline</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Reports &amp; Brief</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="downloads">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Downloads</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Tooth Emblem Graphic -->
+      <div class="sidebar-footer-graphic" aria-hidden="true">
+        <svg viewBox="0 0 140 120" class="tooth-shield-svg">
+          <defs>
+            <linearGradient id="sbToothGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#0f766e" />
+            </linearGradient>
+          </defs>
+          <path d="M70 12 L116 28 V60 C116 86 96 104 70 112 C44 104 24 86 24 60 V28 Z" fill="#ecfdf5" stroke="url(#sbToothGrad)" stroke-width="3"/>
+          <path d="M52 44 C52 34 62 32 70 37 C78 32 88 34 88 44 C88 55 82 66 80 78 C79 84 74 84 72 78 C71 72 69 72 68 78 C66 84 61 84 60 78 C58 66 52 55 52 44 Z" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+          <circle cx="98" cy="36" r="11" fill="#0d9488"/>
+          <path d="M98 31 V41 M93 36 H103" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="sb-footer-note">NCB &bull; Oral Health Initiative</span>
       </div>
-    </header>
+    </aside>
 
-    <!-- Interactive Phase View & Search Control Bar -->
-    <section class="control-bar" aria-label="Phase Views and District Navigation">
-      <div class="view-mode-bar" role="tablist" aria-label="Map and Data View Mode">
-        <button type="button" class="view-mode-btn is-active" role="tab" aria-selected="true" data-view-mode="all">
-          <span class="vm-dot vm-dot-all"></span>
-          <span>All Data (Phase 1 &amp; 2)</span>
-        </button>
-        <button type="button" class="view-mode-btn" role="tab" aria-selected="false" data-view-mode="phase1">
-          <span class="vm-dot vm-dot-p1"></span>
-          <span>Oral Health Screening Phase 1</span>
-        </button>
-        <button type="button" class="view-mode-btn" role="tab" aria-selected="false" data-view-mode="phase2">
-          <span class="vm-dot vm-dot-p2"></span>
-          <span>Oral Health Screening Phase 2</span>
-        </button>
-      </div>
-
-      <div class="search-jump-group">
-        <div class="search-input-wrap">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            id="global-district-select-search"
-            class="search-input"
-            placeholder="Search district (e.g., Chennai, Madurai)..."
-            autocomplete="off"
-            aria-label="Search district to inspect"
-          />
-          <div class="district-autocomplete" id="district-autocomplete" hidden></div>
-        </div>
-
-        <select id="district-dropdown" class="district-dropdown" aria-label="Select a district or UT unit">
-          <option value="all">All Tamil Nadu &amp; UT (40 Units)</option>
-        </select>
-
-        <button type="button" class="reset-scope-btn" id="reset-scope-btn" hidden>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
-          All Tamil Nadu
-        </button>
-      </div>
-    </section>
-
-    <!-- All-in-One Main Workspace: Pastel Map + Phase 1 & Phase 2 Sections -->
-    <main class="all-in-one-workspace">
-      <!-- Left: Interactive Single-Pastel Map Card -->
-      <section class="map-card" aria-label="Interactive Tamil Nadu Map">
-        <div class="map-card-toolbar">
-          <div class="map-toolbar-title">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span id="map-title-text">Tamil Nadu District Map</span>
-            <span class="pastel-tag" id="map-view-badge">All Data &bull; Sky Blue</span>
-          </div>
-
-          <div class="segmented-control" role="group" aria-label="Map label display mode">
-            <button type="button" class="seg-btn is-active" data-label-mode="counts">Counts</button>
-            <button type="button" class="seg-btn" data-label-mode="total">District Total</button>
-            <button type="button" class="seg-btn" data-label-mode="names">Names Only</button>
-          </div>
-        </div>
-
-        <!-- Interactive Spotlight Filter Strip -->
-        <div class="map-spotlight-bar" aria-label="Quick Map Spotlight Filters">
-          <span class="spotlight-label">Spotlight:</span>
-          <button type="button" class="spotlight-chip is-active" data-spotlight="none">All 40 Units</button>
-          <button type="button" class="spotlight-chip" data-spotlight="top5">Top 5 Screened</button>
-          <button type="button" class="spotlight-chip" data-spotlight="both">Both Phases Covered</button>
-          <button type="button" class="spotlight-chip" data-spotlight="p1only">Phase 1 Only</button>
-        </div>
-
-        <div class="map-stage" id="map-stage">
-          <div class="map-zoom-controls" aria-label="Map zoom controls">
-            <button type="button" class="zoom-btn" id="zoom-in-btn" title="Zoom in" aria-label="Zoom in">+</button>
-            <button type="button" class="zoom-btn" id="zoom-out-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
-            <button type="button" class="zoom-btn zoom-reset" id="zoom-reset-btn" title="Reset map view" aria-label="Reset map view">1:1</button>
-          </div>
-
-          <svg
-            id="tn-dental-map"
-            viewBox="15 80 970 910"
-            role="img"
-            aria-label="Interactive Tamil Nadu Oral Health Screening Map"
-          >
-            <defs>
-              <pattern id="ut-pastel-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                <rect id="ut-hatch-bg-rect" width="8" height="8" fill="#E5F2FF" />
-                <line id="ut-hatch-line" x1="0" y1="0" x2="0" y2="8" stroke="#9DC5EF" stroke-width="2" />
-              </pattern>
-              <pattern id="ut-pastel-hatch-hover" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                <rect id="ut-hatch-hover-bg-rect" width="8" height="8" fill="#C4E0FC" />
-                <line id="ut-hatch-hover-line" x1="0" y1="0" x2="0" y2="8" stroke="#1D4ED8" stroke-width="2.4" />
-              </pattern>
-              <filter id="district-glow" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow id="glow-shadow" dx="0" dy="3" stdDeviation="4" flood-color="#1d4ed8" flood-opacity="0.28" />
-              </filter>
-            </defs>
-
-            <g id="map-pan-zoom-group">
-              <g id="districts-layer"></g>
-              <g id="ut-units-layer"></g>
-              <g id="highlight-layer" pointer-events="none"></g>
-              <g id="labels-layer" pointer-events="none"></g>
-
-              <g id="map-footnote-layer" pointer-events="none">
-                <rect id="map-footnote-rect" x="646" y="914" width="318" height="58" rx="10" fill="#FFFFFF" fill-opacity="0.93" stroke="#9DC5EF" stroke-width="1.2" />
-                <text x="805" y="936" text-anchor="middle" class="map-footnote-title">
-                  38 Tamil Nadu Districts + 2 UT Units = 40 Mapped Units
-                </text>
-                <text x="805" y="955" text-anchor="middle" class="map-footnote-sub" id="map-footnote-sub">
-                  Hover any district to view Phase 1 &amp; Phase 2 schools covered
-                </text>
-              </g>
-            </g>
-          </svg>
-
-          <!-- Floating Hover Cursor Tooltip -->
-          <div class="map-tooltip" id="map-tooltip" role="status" aria-hidden="true">
-            <div class="tooltip-top">
-              <div class="tooltip-title-wrap">
-                <span class="tooltip-swatch"></span>
-                <span class="tooltip-name" id="tooltip-name">Chennai</span>
-              </div>
-              <span class="tooltip-unit-badge" id="tooltip-unit-badge">TN District</span>
+    <!-- Main Content Column -->
+    <div class="main-canvas">
+      <!-- Clean White Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">&#9776;</button>
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow-pill">TAMIL NADU INITIATIVE</span>
+              <span class="eyebrow-dates">Phase 1 (Aug 2026) &bull; Phase 2 (Nov–Dec 2026)</span>
             </div>
-
-            <div class="tooltip-phase-grid" id="tooltip-phase-grid">
-              <div class="tooltip-phase-box tooltip-p1" id="tt-box-p1">
-                <span class="tt-phase-label">Phase 1</span>
-                <strong class="tt-phase-schools" id="tt-p1-schools">96 Schools</strong>
-                <span class="tt-phase-sub" id="tt-p1-students">75,290 students</span>
-              </div>
-              <div class="tooltip-phase-box tooltip-p2" id="tt-box-p2">
-                <span class="tt-phase-label">Phase 2</span>
-                <strong class="tt-phase-schools" id="tt-p2-schools">65 Schools</strong>
-                <span class="tt-phase-sub" id="tt-p2-students">34,609 students</span>
-              </div>
+            <div class="headline-row">
+              <h1>Tamil Nadu | Oral Health Screening</h1>
+              <span class="phase-gradient-pill">Phase 1 &amp; Phase 2</span>
             </div>
-
-            <div class="tooltip-footer-bar">
-              <span id="tt-footer-summary">Combined: <strong>161</strong> &middot; Total Schools: <strong>214</strong></span>
-              <span class="tt-hint">Click to inspect</span>
-            </div>
+            <p class="header-sub">
+              Statewide screening across <strong>38 Tamil Nadu Districts</strong> and <strong>2 UT Units</strong> (Puducherry &amp; Karaikal).
+            </p>
           </div>
         </div>
 
-        <!-- Map Legend Footer -->
-        <div class="map-bottom-legend">
-          <div class="legend-item">
-            <span class="legend-swatch swatch-pastel"></span>
-            <span id="legend-pastel-text">Tamil Nadu District (Unified Pastel)</span>
+        <div class="header-actions">
+          <div class="last-updated-pill">
+            <span class="lu-dot"></span>
+            <span>Data Verified: 08 Dec 2026</span>
           </div>
-          <div class="legend-item">
-            <span class="legend-swatch swatch-ut"></span>
-            <span>UT Unit (Puducherry / Karaikal)</span>
+          <button type="button" class="download-report-btn" id="top-download-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Report
+          </button>
+        </div>
+      </header>
+
+      <!-- 4 Top KPI Cards -->
+      <section class="kpi-row" aria-label="Key Metrics">
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
           </div>
-          <div class="legend-item">
-            <span class="legend-swatch swatch-active"></span>
-            <span>Selected / Spotlighted</span>
+          <div class="kpi-body">
+            <span class="kpi-val" id="hdr-total-schools">790</span>
+            <span class="kpi-title">Schools Screened</span>
+            <span class="kpi-sub">547 Phase 1 + 243 Phase 2</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-val" id="hdr-total-students">4,18,473</span>
+            <span class="kpi-title">Students Screened</span>
+            <span class="kpi-sub">3,08,106 P1 + 1,10,367 P2</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-mint">
+          <div class="kpi-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-val" id="hdr-universe-schools">2,002</span>
+            <span class="kpi-title">Total Schools in Districts</span>
+            <span class="kpi-sub">40 Mapped Units &bull; 27 Colleges</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-lavender">
+          <div class="kpi-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-val" id="hdr-mapped-units">40</span>
+            <span class="kpi-title">Mapped Units</span>
+            <span class="kpi-sub">38 Districts &bull; 2 UT Units</span>
           </div>
         </div>
       </section>
 
-      <!-- Right: All-in-One Dual-Phase Details Panel -->
-      <section class="dual-phase-panel" aria-label="Phase 1 and Phase 2 Details">
-        <!-- Scope Banner -->
-        <div class="scope-banner" id="scope-banner">
-          <div class="scope-banner-top">
+      <!-- PAGE 1: DASHBOARD VIEW -->
+      <div class="page-section" id="page-dashboard">
+        <!-- View Mode & Search Bar -->
+        <section class="filter-strip" aria-label="View Mode and Search">
+          <div class="view-pills" role="tablist" aria-label="Phase Map View">
+            <button type="button" class="view-pill is-active" role="tab" aria-selected="true" data-view-mode="all">
+              <span class="vp-dot vp-dot-all"></span> All Data (Phase 1 &amp; 2)
+            </button>
+            <button type="button" class="view-pill" role="tab" aria-selected="false" data-view-mode="phase1">
+              <span class="vp-dot vp-dot-p1"></span> Phase 1 Only
+            </button>
+            <button type="button" class="view-pill" role="tab" aria-selected="false" data-view-mode="phase2">
+              <span class="vp-dot vp-dot-p2"></span> Phase 2 Only
+            </button>
+          </div>
+
+          <div class="filter-right">
+            <div class="search-wrap">
+              <svg class="search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="global-search" class="search-box" placeholder="Search district, school or college..." autocomplete="off" />
+              <div class="autocomplete-list" id="autocomplete-list" hidden></div>
+            </div>
+
+            <select id="district-select" class="district-select" aria-label="Select district">
+              <option value="all">All Tamil Nadu &amp; UT (40 Units)</option>
+            </select>
+
+            <button type="button" class="reset-btn" id="reset-btn" hidden>Reset to All TN</button>
+          </div>
+        </section>
+
+        <!-- Main Workspace: Map Left + Overview & Phase 1/2 Cards Right -->
+        <section class="workspace-grid">
+          <!-- Map Card -->
+          <div class="card map-panel">
+            <div class="map-head">
+              <div class="map-head-title">
+                <h2>Tamil Nadu District Map</h2>
+                <span class="map-mode-badge" id="map-mode-badge">Coverage View</span>
+              </div>
+              <div class="map-label-toggle">
+                <button type="button" class="lbl-btn is-active" data-label-mode="names">Names</button>
+                <button type="button" class="lbl-btn" data-label-mode="counts">Counts</button>
+              </div>
+            </div>
+
+            <div class="map-canvas" id="map-canvas">
+              <div class="zoom-stack">
+                <button type="button" class="z-btn" id="zoom-in">+</button>
+                <button type="button" class="z-btn" id="zoom-out">&minus;</button>
+                <button type="button" class="z-btn z-reset" id="zoom-reset">1:1</button>
+              </div>
+
+              <svg id="tn-svg" viewBox="10 75 995 920" role="img" aria-label="Tamil Nadu Screening Coverage Map">
+                <defs>
+                  <filter id="label-shadow" x="-25%" y="-25%" width="150%" height="165%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.16" />
+                  </filter>
+                  <filter id="dist-glow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f766e" flood-opacity="0.32" />
+                  </filter>
+                </defs>
+
+                <g id="map-pan-zoom">
+                  <g id="districts-layer"></g>
+                  <g id="highlight-layer" pointer-events="none"></g>
+                  <g id="labels-layer" pointer-events="none"></g>
+
+                  <!-- Floating UT Units Box (East Coast) -->
+                  <g id="ut-box-layer"></g>
+
+                  <!-- Screening Coverage Floating Legend (Bottom Right) -->
+                  <g id="coverage-legend-svg" transform="translate(675, 750)" pointer-events="none">
+                    <rect x="0" y="0" width="295" height="148" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="1.2" filter="url(#label-shadow)"/>
+                    <text x="16" y="25" class="svg-leg-title" id="svg-leg-title">Screening Coverage</text>
+                    <g id="svg-leg-items"></g>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- Cursor Tooltip (Completed counts only, no slashes) -->
+              <div class="hover-tooltip" id="hover-tooltip" role="status" aria-hidden="true">
+                <div class="tt-header">
+                  <span class="tt-dot" id="tt-dot"></span>
+                  <strong id="tt-name">Chennai</strong>
+                  <span class="tt-tag" id="tt-tag">TN District</span>
+                </div>
+                <div class="tt-boxes" id="tt-boxes">
+                  <div class="tt-box tt-p1" id="tt-p1-box">
+                    <span>Phase 1</span>
+                    <strong id="tt-p1-sch">96 Schools</strong>
+                    <small id="tt-p1-stu">75,290 students</small>
+                  </div>
+                  <div class="tt-box tt-p2" id="tt-p2-box">
+                    <span>Phase 2</span>
+                    <strong id="tt-p2-sch">65 Schools</strong>
+                    <small id="tt-p2-stu">34,609 students</small>
+                  </div>
+                </div>
+                <div class="tt-foot" id="tt-foot">
+                  <span>Combined: <strong>161</strong> &middot; Total Schools: <strong>214</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Overview + Phase 1 & Phase 2 Summary Cards -->
+          <div class="right-stack">
+            <div class="card overview-card">
+              <div class="ov-top">
+                <div>
+                  <div class="ov-badges">
+                    <span class="ov-pill" id="ov-badge">Statewide Overview</span>
+                    <span class="ov-count" id="ov-unit-count">40 / 40 Units</span>
+                  </div>
+                  <h2 id="ov-title">Tamil Nadu &amp; UT — All Units</h2>
+                </div>
+                <div class="ov-nav">
+                  <button type="button" class="step-btn" id="prev-btn" title="Previous district">&lsaquo;</button>
+                  <button type="button" class="step-btn" id="next-btn" title="Next district">&rsaquo;</button>
+                  <button type="button" class="clear-btn" id="clear-btn" hidden>All TN</button>
+                </div>
+              </div>
+
+              <div class="ov-metrics-strip">
+                <div class="ov-stat">
+                  <span class="ov-ico ov-ico-mint">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+                  </span>
+                  <div>
+                    <small>Total Schools in Area</small>
+                    <strong id="ov-total-area">2,002</strong>
+                  </div>
+                </div>
+                <div class="ov-stat">
+                  <span class="ov-ico ov-ico-teal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </span>
+                  <div>
+                    <small>Combined Screened</small>
+                    <strong id="ov-combined-sch">790</strong>
+                  </div>
+                </div>
+                <div class="ov-stat">
+                  <span class="ov-ico ov-ico-amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  </span>
+                  <div>
+                    <small>Total Students Screened</small>
+                    <strong id="ov-combined-stu">4,18,473</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="share-bar-wrap" id="share-bar-wrap">
+                <div class="share-track">
+                  <div class="share-p1" id="share-p1-fill" style="width: 73.6%"></div>
+                  <div class="share-p2" id="share-p2-fill" style="width: 26.4%"></div>
+                </div>
+                <div class="share-legend">
+                  <span><i class="sdot sdot-p1"></i> Phase 1 Share (<strong id="share-p1-pct">73.6%</strong>)</span>
+                  <span><i class="sdot sdot-p2"></i> Phase 2 Share (<strong id="share-p2-pct">26.4%</strong>)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two Clean Phase Summary Cards -->
+            <div class="phase-cards-grid">
+              <!-- Phase 1 Card -->
+              <article class="card phase-summary-card phase-card-1" id="card-phase-1">
+                <div class="psc-head">
+                  <div>
+                    <span class="psc-eyebrow">Oral Health Screening</span>
+                    <h3>Phase 1</h3>
+                    <span class="psc-date">17 Aug – 31 Aug 2026</span>
+                  </div>
+                  <svg class="tooth-watermark" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M18 22 C18 11 27 9 32 14 C37 9 46 11 46 22 C46 33 41 44 39 54 C38 58 34 58 33 52 C32 47 32 47 31 52 C30 58 26 58 25 54 C23 44 18 33 18 22 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  </svg>
+                </div>
+
+                <div class="psc-kpis">
+                  <div>
+                    <strong id="p1-card-schools">547</strong>
+                    <span>Schools Covered</span>
+                  </div>
+                  <div>
+                    <strong id="p1-card-students">3,08,106</strong>
+                    <span>Students Screened</span>
+                  </div>
+                </div>
+
+                <div class="psc-actions">
+                  <button type="button" class="psc-btn psc-btn-p1" id="btn-map-p1">View on Map</button>
+                  <button type="button" class="psc-link" id="btn-schools-p1">Browse Schools &rarr;</button>
+                </div>
+              </article>
+
+              <!-- Phase 2 Card -->
+              <article class="card phase-summary-card phase-card-2" id="card-phase-2">
+                <div class="psc-head">
+                  <div>
+                    <span class="psc-eyebrow">Oral Health Screening</span>
+                    <h3>Phase 2</h3>
+                    <span class="psc-date">16 Nov – 08 Dec 2026</span>
+                  </div>
+                  <svg class="tooth-watermark" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M18 22 C18 11 27 9 32 14 C37 9 46 11 46 22 C46 33 41 44 39 54 C38 58 34 58 33 52 C32 47 32 47 31 52 C30 58 26 58 25 54 C23 44 18 33 18 22 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  </svg>
+                </div>
+
+                <div class="psc-kpis">
+                  <div>
+                    <strong id="p2-card-schools">243</strong>
+                    <span>Schools Covered</span>
+                  </div>
+                  <div>
+                    <strong id="p2-card-students">1,10,367</strong>
+                    <span>Students Screened</span>
+                  </div>
+                </div>
+
+                <div class="psc-actions">
+                  <button type="button" class="psc-btn psc-btn-p2" id="btn-map-p2">View on Map</button>
+                  <button type="button" class="psc-link" id="btn-schools-p2">Browse Schools &rarr;</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Analytics Row: Top 5 Bars + Student Donut + Quick Table -->
+        <section class="bottom-analytics-row" aria-label="Charts and Quick Comparison">
+          <!-- Top 5 Districts Bar Chart -->
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3 id="top5-title">District-wise Screening (Top 5)</h3>
+              <span class="card-tag">Click bar</span>
+            </div>
+            <div class="top5-bars" id="top5-bars"></div>
+          </div>
+
+          <!-- Student Coverage Donut -->
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Student Coverage by Phase</h3>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg viewBox="0 0 140 140" class="donut-svg">
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#f1f5f9" stroke-width="18" />
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#0d9488" stroke-width="18" id="donut-arc-p1" stroke-dasharray="240 327" stroke-dashoffset="0" transform="rotate(-90 70 70)" />
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#f59e0b" stroke-width="18" id="donut-arc-p2" stroke-dasharray="87 327" stroke-dashoffset="-240" transform="rotate(-90 70 70)" />
+                </svg>
+                <div class="donut-center">
+                  <strong id="donut-total">4,18,473</strong>
+                  <span>Students</span>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="dl-item">
+                  <span class="dl-dot dl-p1"></span>
+                  <div>
+                    <strong>Phase 1</strong>
+                    <small id="dl-p1-val">3,08,106 (73.6%)</small>
+                  </div>
+                </div>
+                <div class="dl-item">
+                  <span class="dl-dot dl-p2"></span>
+                  <div>
+                    <strong>Phase 2</strong>
+                    <small id="dl-p2-val">1,10,367 (26.4%)</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Tabbed Comparison Card -->
+          <div class="card quick-table-card">
+            <div class="qt-tabs">
+              <button type="button" class="qt-tab is-active" data-qt="districts">Districts Comparison <span>40</span></button>
+              <button type="button" class="qt-tab" data-qt="colleges">Phase 2 Dental Colleges <span>27</span></button>
+              <button type="button" class="qt-tab" data-qt="timeline">Daily Timeline</button>
+            </div>
+            <div class="qt-body" id="qt-body"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 2: DISTRICTS FULL EXPLORER -->
+      <div class="page-section" id="page-districts" hidden>
+        <div class="card full-page-card">
+          <div class="fp-header">
             <div>
-              <div class="scope-eyebrow-row">
-                <span class="scope-badge" id="scope-badge">Statewide Overview</span>
-                <span class="scope-unit-count" id="scope-unit-count">40 / 40 Units</span>
-              </div>
-              <h2 class="scope-title" id="scope-title">Tamil Nadu &amp; UT — All Units</h2>
+              <h2>District-by-District Coverage (40 Units)</h2>
+              <p>Complete breakdown of Total Schools, Phase 1, and Phase 2 across 38 Tamil Nadu districts &amp; 2 UT units.</p>
             </div>
-
-            <div class="scope-nav-actions">
-              <button type="button" class="nav-step-btn" id="prev-dist-btn" title="Previous district" aria-label="Previous district">&lsaquo;</button>
-              <button type="button" class="nav-step-btn" id="next-dist-btn" title="Next district" aria-label="Next district">&rsaquo;</button>
-              <button type="button" class="clear-pin-btn" id="clear-pin-btn" hidden>
-                All TN
-              </button>
+            <div class="fp-controls">
+              <input type="search" id="full-dist-search" class="search-box" placeholder="Filter districts..." />
+              <button type="button" class="download-report-btn" id="dist-csv-btn">Export CSV</button>
             </div>
           </div>
-
-          <div class="scope-stats-strip">
-            <div class="scope-mini-stat">
-              <span>Total Schools in Area</span>
-              <strong id="scope-universe-schools">2,002</strong>
-            </div>
-            <div class="scope-mini-stat">
-              <span>Combined Screened</span>
-              <strong id="scope-combined-schools">790</strong>
-            </div>
-            <div class="scope-mini-stat">
-              <span>Total Students Screened</span>
-              <strong id="scope-combined-students">4,18,473</strong>
-            </div>
-          </div>
-
-          <!-- Combined Ratio Bar -->
-          <div class="combined-ratio-wrap" id="combined-ratio-wrap">
-            <div class="ratio-track" aria-hidden="true">
-              <div class="ratio-fill-p1" id="ratio-fill-p1" style="width: 69%"></div>
-              <div class="ratio-fill-p2" id="ratio-fill-p2" style="width: 31%"></div>
-            </div>
-            <div class="ratio-legend">
-              <span><i class="dot-p1"></i> Phase 1 Share (<span id="ratio-p1-pct">69%</span>)</span>
-              <span><i class="dot-p2"></i> Phase 2 Share (<span id="ratio-p2-pct">31%</span>)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Two Separate Interactive Sections: Phase 1 & Phase 2 -->
-        <div class="phases-dual-grid" id="phases-dual-grid">
-          <!-- SECTION 1: ORAL HEALTH SCREENING PHASE 1 -->
-          <article class="phase-card phase-one-card" id="phase-one-card" aria-label="Oral Health Screening Phase 1">
-            <div class="phase-card-header">
-              <div class="phase-title-group">
-                <span class="phase-pill phase-pill-1">Phase 1</span>
-                <div>
-                  <h3>Oral Health Screening Phase 1</h3>
-                  <span class="phase-dates">17 Aug – 31 Aug 2026</span>
-                </div>
-              </div>
-              <button type="button" class="focus-map-btn focus-p1-btn" id="focus-p1-map-btn" title="View Phase 1 on Map in Warm Sand">
-                View on Map
-              </button>
-            </div>
-
-            <div class="phase-kpi-grid">
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p1-schools-val">547</span>
-                <span class="kpi-lbl">Schools Covered</span>
-              </div>
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p1-students-val">3,08,106</span>
-                <span class="kpi-lbl">Students Screened</span>
-              </div>
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p1-avg-val">563</span>
-                <span class="kpi-lbl">Avg / School</span>
-              </div>
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p1-extra-val">40</span>
-                <span class="kpi-lbl" id="p1-extra-lbl">Active Districts</span>
-              </div>
-            </div>
-
-            <div class="school-explorer">
-              <div class="explorer-head">
-                <span class="explorer-title">Phase 1 Schools (<span id="p1-list-count">547</span>)</span>
-                <input
-                  type="search"
-                  id="p1-school-search"
-                  class="mini-search"
-                  placeholder="Filter schools..."
-                  aria-label="Filter Phase 1 schools"
-                />
-              </div>
-              <div class="school-list" id="p1-school-list"></div>
-            </div>
-          </article>
-
-          <!-- SECTION 2: ORAL HEALTH SCREENING PHASE 2 -->
-          <article class="phase-card phase-two-card" id="phase-two-card" aria-label="Oral Health Screening Phase 2">
-            <div class="phase-card-header">
-              <div class="phase-title-group">
-                <span class="phase-pill phase-pill-2">Phase 2</span>
-                <div>
-                  <h3>Oral Health Screening Phase 2</h3>
-                  <span class="phase-dates">16 Nov – 08 Dec 2026</span>
-                </div>
-              </div>
-              <button type="button" class="focus-map-btn focus-p2-btn" id="focus-p2-map-btn" title="View Phase 2 on Map in Lavender">
-                View on Map
-              </button>
-            </div>
-
-            <div class="phase-kpi-grid">
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p2-schools-val">243</span>
-                <span class="kpi-lbl">Schools Covered</span>
-              </div>
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p2-students-val">1,10,367</span>
-                <span class="kpi-lbl">Students Screened</span>
-              </div>
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p2-colleges-val">27</span>
-                <span class="kpi-lbl">Dental Colleges</span>
-              </div>
-              <div class="phase-kpi">
-                <span class="kpi-num" id="p2-doctors-val">2,452</span>
-                <span class="kpi-lbl">Doctors Attended</span>
-              </div>
-            </div>
-
-            <div class="school-explorer">
-              <div class="explorer-head">
-                <span class="explorer-title">Phase 2 Schools (<span id="p2-list-count">243</span>)</span>
-                <input
-                  type="search"
-                  id="p2-school-search"
-                  class="mini-search"
-                  placeholder="Filter school or college..."
-                  aria-label="Filter Phase 2 schools or dental college"
-                />
-              </div>
-              <div class="school-list" id="p2-school-list"></div>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <!-- Integrated Analytics Hub -->
-    <section class="analytics-hub" aria-label="Detailed Data Explorer">
-      <div class="hub-header">
-        <div class="hub-tabs" role="tablist" aria-label="Data Explorer Tabs">
-          <button type="button" class="hub-tab is-active" role="tab" aria-selected="true" data-tab="districts">
-            Districts Comparison <span class="tab-badge">40</span>
-          </button>
-          <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="colleges">
-            Phase 2 Dental Colleges <span class="tab-badge">27</span>
-          </button>
-          <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="timeline">
-            Daily Screening Timeline <span class="tab-badge">P1 &amp; P2</span>
-          </button>
-        </div>
-
-        <div class="hub-actions" id="hub-actions-districts">
-          <input
-            type="search"
-            id="table-district-search"
-            class="hub-search"
-            placeholder="Filter districts in table..."
-            aria-label="Filter districts table"
-          />
-          <button type="button" class="export-csv-btn" id="export-csv-btn">
-            Export CSV
-          </button>
-        </div>
-        <div class="hub-actions" id="hub-actions-colleges" hidden>
-          <input
-            type="search"
-            id="table-college-search"
-            class="hub-search"
-            placeholder="Filter dental colleges..."
-            aria-label="Filter dental colleges"
-          />
-        </div>
-        <div class="hub-actions" id="hub-actions-timeline" hidden>
-          <div class="segmented-control" role="group" aria-label="Timeline phase filter">
-            <button type="button" class="seg-btn is-active" data-timeline-phase="p2">Phase 2 (Nov–Dec)</button>
-            <button type="button" class="seg-btn" data-timeline-phase="p1">Phase 1 (Aug)</button>
+          <div class="table-wrap">
+            <table class="full-table" id="full-districts-table">
+              <thead>
+                <tr>
+                  <th data-sort="name">District / UT</th>
+                  <th data-sort="totalDistrictSchools" class="num">Total Schools</th>
+                  <th data-sort="p1Schools" class="num">P1 Schools</th>
+                  <th data-sort="p1Students" class="num">P1 Students</th>
+                  <th data-sort="p2CoveredSchools" class="num">P2 Schools</th>
+                  <th data-sort="p2Students" class="num">P2 Students</th>
+                  <th data-sort="p2Colleges" class="num">P2 Colleges</th>
+                  <th data-sort="combinedSchools" class="num is-desc">Combined</th>
+                </tr>
+              </thead>
+              <tbody id="full-districts-tbody"></tbody>
+            </table>
           </div>
         </div>
       </div>
 
-      <!-- Tab 1: Districts Table -->
-      <div class="hub-panel" id="tab-panel-districts">
-        <div class="table-scroll">
-          <table class="data-table" id="districts-table">
-            <thead>
-              <tr>
-                <th data-sort="name">District / UT</th>
-                <th data-sort="totalDistrictSchools" class="num-col">Total Schools</th>
-                <th data-sort="p1Schools" class="num-col">P1 Schools</th>
-                <th data-sort="p1Students" class="num-col">P1 Students</th>
-                <th data-sort="p2CoveredSchools" class="num-col">P2 Schools</th>
-                <th data-sort="p2Students" class="num-col">P2 Students</th>
-                <th data-sort="p2Colleges" class="num-col">Colleges (P2)</th>
-                <th data-sort="combinedSchools" class="num-col is-sorted-desc">Combined Screened</th>
-              </tr>
-            </thead>
-            <tbody id="districts-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Tab 2: Dental Colleges -->
-      <div class="hub-panel" id="tab-panel-colleges" hidden>
-        <div class="colleges-layout">
-          <div class="colleges-grid" id="colleges-grid"></div>
-          <div class="college-detail-drawer" id="college-detail-drawer" hidden>
-            <div class="drawer-head">
-              <div>
-                <span class="phase-pill phase-pill-2">Partner Institution</span>
-                <h3 id="drawer-college-name">College Name</h3>
-              </div>
-              <button type="button" class="panel-close-btn" id="close-college-drawer" aria-label="Close college details">&times;</button>
+      <!-- PAGE 3: DENTAL COLLEGES -->
+      <div class="page-section" id="page-colleges" hidden>
+        <div class="card full-page-card">
+          <div class="fp-header">
+            <div>
+              <h2>Phase 2 Partner Dental Colleges (27 Institutions)</h2>
+              <p>Click any dental college to inspect the schools and districts covered during Oral Health Screening Phase 2.</p>
             </div>
-            <div class="drawer-stats" id="drawer-college-stats"></div>
-            <div class="drawer-schools-list" id="drawer-college-schools"></div>
+            <div class="fp-controls">
+              <input type="search" id="college-search" class="search-box" placeholder="Search dental college..." />
+            </div>
+          </div>
+          <div class="colleges-split" id="colleges-split">
+            <div class="colleges-grid" id="colleges-grid"></div>
+            <div class="college-drawer" id="college-drawer" hidden>
+              <div class="cd-head">
+                <h3 id="cd-title">College Name</h3>
+                <button type="button" class="close-btn" id="cd-close">&times;</button>
+              </div>
+              <div class="cd-stats" id="cd-stats"></div>
+              <div class="cd-list" id="cd-list"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 3: Daily Timeline -->
-      <div class="hub-panel" id="tab-panel-timeline" hidden>
-        <div class="timeline-summary" id="timeline-summary"></div>
-        <div class="timeline-bars" id="timeline-bars"></div>
+      <!-- PAGE 4: DEDICATED SEARCHABLE SCHOOLS EXPLORER -->
+      <div class="page-section" id="page-schools" hidden>
+        <div class="card full-page-card">
+          <div class="fp-header">
+            <div>
+              <h2>Screened Schools Directory (790 Records)</h2>
+              <p>Search and filter all 547 Phase 1 schools and 243 Phase 2 schools by district, school name, date, or dental college.</p>
+            </div>
+            <div class="fp-controls">
+              <div class="view-pills">
+                <button type="button" class="view-pill is-active" data-school-phase="all">All (790)</button>
+                <button type="button" class="view-pill" data-school-phase="p1">Phase 1 (547)</button>
+                <button type="button" class="view-pill" data-school-phase="p2">Phase 2 (243)</button>
+              </div>
+              <select id="schools-dist-filter" class="district-select">
+                <option value="all">All Districts</option>
+              </select>
+              <input type="search" id="schools-search" class="search-box" placeholder="Search school or college..." />
+            </div>
+          </div>
+          <div class="schools-count-bar" id="schools-count-bar">Showing 790 schools</div>
+          <div class="schools-grid" id="schools-grid"></div>
+        </div>
       </div>
-    </section>
 
-    <footer class="dashboard-footer">
-      <span>Tamil Nadu Oral Health Screening Phase 1 (Aug 2026) &amp; Phase 2 (Nov–Dec 2026)</span>
-      <span>38 Tamil Nadu Districts &bull; 2 UT Units (Puducherry &amp; Karaikal) &bull; 790 Total Schools Screened</span>
-    </footer>
+      <!-- PAGE 5: TIMELINE -->
+      <div class="page-section" id="page-timeline" hidden>
+        <div class="card full-page-card">
+          <div class="fp-header">
+            <div>
+              <h2>Daily Screening Timeline</h2>
+              <p>Day-by-day screening pace across Phase 1 (Aug 2026) and Phase 2 (Nov–Dec 2026).</p>
+            </div>
+            <div class="fp-controls">
+              <div class="view-pills">
+                <button type="button" class="view-pill is-active" data-tl-phase="p2">Phase 2 (20 Days)</button>
+                <button type="button" class="view-pill" data-tl-phase="p1">Phase 1 (9 Days)</button>
+              </div>
+            </div>
+          </div>
+          <div class="tl-summary" id="tl-summary"></div>
+          <div class="tl-grid" id="tl-grid"></div>
+        </div>
+      </div>
+
+      <!-- PAGE 6: REPORTS & WRITTEN BRIEF (Ready for User's Upcoming PPT Content) -->
+      <div class="page-section" id="page-reports" hidden>
+        <div class="card full-page-card">
+          <div class="fp-header">
+            <div>
+              <h2>Program Brief, Screening Process &amp; Findings</h2>
+              <p>Structured space ready for your detailed narrative sections, methodology, and oral health findings.</p>
+            </div>
+          </div>
+          <div class="reports-placeholder-grid">
+            <div class="rp-card">
+              <span class="rp-tag rp-tag-teal">Section 1</span>
+              <h3>Program Overview &amp; Objectives</h3>
+              <p>Ready for your background note, NCB coordination mandate, and statewide CBSE school outreach objectives.</p>
+            </div>
+            <div class="rp-card">
+              <span class="rp-tag rp-tag-amber">Section 2</span>
+              <h3>School Coordination &amp; Screening Workflow</h3>
+              <p>Ready for your step-by-step protocol: school scheduling, dental college team deployment, OP sheet screening, and follow-up.</p>
+            </div>
+            <div class="rp-card">
+              <span class="rp-tag rp-tag-lav">Section 3</span>
+              <h3>Key Findings &amp; Oral Manifestations</h3>
+              <p>Ready for your Phase 1 &amp; Phase 2 clinical observations, awareness takeaways, and recommendations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 7: DOWNLOADS -->
+      <div class="page-section" id="page-downloads" hidden>
+        <div class="card full-page-card">
+          <div class="fp-header">
+            <div>
+              <h2>Export &amp; Downloads</h2>
+              <p>Download clean CSV datasets directly from the verified Phase 1 &amp; Phase 2 records.</p>
+            </div>
+          </div>
+          <div class="downloads-grid">
+            <button type="button" class="dl-card" id="dl-districts-csv">
+              <strong>District-wise Summary (40 Units)</strong>
+              <span>Total schools, Phase 1 &amp; Phase 2 schools/students, colleges &amp; combined counts.</span>
+              <em>Download CSV &rarr;</em>
+            </button>
+            <button type="button" class="dl-card" id="dl-p1-csv">
+              <strong>Phase 1 School-wise Records (547)</strong>
+              <span>Date, district, school name, and students screened (17–31 Aug 2026).</span>
+              <em>Download CSV &rarr;</em>
+            </button>
+            <button type="button" class="dl-card" id="dl-p2-csv">
+              <strong>Phase 2 School-wise Records (243)</strong>
+              <span>Date, district, school name, students screened, doctors &amp; dental college.</span>
+              <em>Download CSV &rarr;</em>
+            </button>
+            <button type="button" class="dl-card" id="dl-colleges-csv">
+              <strong>Phase 2 Dental Colleges (27)</strong>
+              <span>College name, schools completed, students screened, and schedule status.</span>
+              <em>Download CSV &rarr;</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="v2-sample.js"></script>
 </body>
 </html>
