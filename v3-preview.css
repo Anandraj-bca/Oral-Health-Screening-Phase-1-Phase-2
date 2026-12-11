@@ -1527,14 +1527,21 @@ body {
   border: 1px solid var(--border);
   background: #ffffff;
   border-radius: 16px;
-  padding: 14px;
+  padding: 15px 14px;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 7px;
+}
+.doc-card .rp-tag {
+  min-width: 82px;
+  text-align: center;
+  margin-bottom: 2px;
 }
 .doc-card strong { font-size: 0.85rem; color: var(--charcoal); }
 .doc-card > span { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45; }
-.doc-actions { display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 6px; }
+.doc-actions { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: auto; padding-top: 6px; }
 .doc-btn {
   display: inline-flex;
   align-items: center;
