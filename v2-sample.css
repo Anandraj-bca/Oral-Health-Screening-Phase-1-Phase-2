@@ -1932,3 +1932,218 @@ body[data-view="phase2"] .map-mode-badge {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== Storyboard Entrance & Ambient Effects ==================== */
+.ambient-aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.app-frame {
+  position: relative;
+  z-index: 1;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.48;
+  will-change: transform;
+}
+
+.aurora-teal {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.32) 0%, rgba(20, 184, 166, 0) 70%);
+  animation: auroraDriftA 18s ease-in-out infinite alternate;
+}
+
+.aurora-amber {
+  width: 520px;
+  height: 520px;
+  bottom: -140px;
+  right: 18%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(245, 158, 11, 0) 70%);
+  animation: auroraDriftB 21s ease-in-out infinite alternate;
+}
+
+.aurora-sky {
+  width: 480px;
+  height: 480px;
+  bottom: 10%;
+  left: -120px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 70%);
+  animation: auroraDriftA 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes auroraDriftA {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-45px, 32px) scale(1.1); }
+}
+
+@keyframes auroraDriftB {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, -36px) scale(1.12); }
+}
+
+.replay-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.replay-intro-btn:hover {
+  border-color: var(--teal-mid);
+  color: var(--teal-deep);
+  background: var(--teal-soft);
+}
+
+/* Smooth glass card surfaces & donut transitions */
+.card,
+.top-header,
+.filter-strip {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+#donut-arc-p1,
+#donut-arc-p2 {
+  transition: stroke-dasharray 0.95s cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Choreographed Intro Sequence */
+@keyframes glassSlideRight {
+  0% { opacity: 0; transform: translateX(-18px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+@keyframes glassSlideUp {
+  0% { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes logoGlow {
+  0% { transform: scale(0.82); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4); }
+  60% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(13, 148, 136, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  30% { opacity: 0.55; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+@keyframes districtReveal {
+  0% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes labelPop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.is-intro-playing .sidebar {
+  animation: glassSlideRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.is-intro-playing .sidebar-logo-wrap {
+  animation: logoGlow 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.is-intro-playing .top-header {
+  animation: glassSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.is-intro-playing .kpi-card {
+  position: relative;
+  overflow: hidden;
+  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.is-intro-playing .kpi-card:nth-child(1) { animation-delay: 0.16s; }
+.is-intro-playing .kpi-card:nth-child(2) { animation-delay: 0.24s; }
+.is-intro-playing .kpi-card:nth-child(3) { animation-delay: 0.32s; }
+.is-intro-playing .kpi-card:nth-child(4) { animation-delay: 0.40s; }
+
+.is-intro-playing .kpi-card::after,
+.is-intro-playing .phase-summary-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  pointer-events: none;
+  animation: sheenSweep 1.05s ease-out 0.55s both;
+}
+
+.is-intro-playing .filter-strip {
+  animation: glassSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.is-intro-playing .map-panel {
+  animation: glassSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.is-intro-playing .overview-card {
+  animation: glassSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+.is-intro-playing .phase-card-1 {
+  animation: glassSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+}
+
+.is-intro-playing .phase-card-2 {
+  animation: glassSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+}
+
+.is-intro-playing .bottom-analytics-row > .card:nth-child(1) {
+  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.74s both;
+}
+.is-intro-playing .bottom-analytics-row > .card:nth-child(2) {
+  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
+}
+.is-intro-playing .bottom-analytics-row > .card:nth-child(3) {
+  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.90s both;
+}
+
+/* North-to-South Tamil Nadu District Cascade + Floating Label Pop */
+.is-intro-playing #districts-layer .dist-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: districtReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--cascade-d, 0.5s) both;
+}
+
+.is-intro-playing .map-lbl-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: labelPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--label-d, 0.7s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .map-lbl-bob,
+  .is-intro-playing * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
