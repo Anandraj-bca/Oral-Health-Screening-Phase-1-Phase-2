@@ -172,8 +172,8 @@
 
     DATA.districts.forEach((d, idx) => {
       const s = DATA.unitStats[d.id];
-      const cascadeSec = (0.45 + Math.max(0, Math.min(1, (d.labelY - 120) / 830)) * 0.65).toFixed(2);
-      const labelSec = (Number(cascadeSec) + 0.16).toFixed(2);
+      const cascadeSec = (0.12 + Math.max(0, Math.min(1, (d.labelY - 120) / 830)) * 0.32).toFixed(2);
+      const labelSec = (Number(cascadeSec) + 0.08).toFixed(2);
       const g = svgEl('g', {
         class: 'dist-group',
         'data-id': d.id,
@@ -832,43 +832,26 @@
       downloadCsv('tn-phase2-dental-colleges.csv', lines);
     });
 
-    const replayBtn = document.getElementById('replay-intro-btn');
-    if (replayBtn) {
-      replayBtn.addEventListener('click', () => playIntroSequence());
-    }
-
     tnSvg.addEventListener('click', (e) => { if (e.target === tnSvg) selectUnit(null); });
   }
 
   let introTimer = null;
   function playIntroSequence() {
     if (introTimer) clearTimeout(introTimer);
-    document.body.classList.remove('is-intro-playing');
-    // Force reflow so CSS keyframe animations restart cleanly
-    void document.body.offsetWidth;
     document.body.classList.add('is-intro-playing');
 
-    // Reset donut & share bar to 0 briefly so they sweep smoothly into place
-    const circ = 2 * Math.PI * 52;
-    document.getElementById('donut-arc-p1').setAttribute('stroke-dasharray', `0 ${circ.toFixed(1)}`);
-    document.getElementById('donut-arc-p2').setAttribute('stroke-dasharray', `0 ${circ.toFixed(1)}`);
-    document.getElementById('share-p1-fill').style.width = '0%';
-    document.getElementById('share-p2-fill').style.width = '0%';
-
-    animateNumber(document.getElementById('hdr-total-schools'), DATA.meta.combined.totalSchoolsCovered, 1000, true);
-    animateNumber(document.getElementById('hdr-total-students'), DATA.meta.combined.totalStudentsScreened, 1150, true);
-    animateNumber(document.getElementById('hdr-universe-schools'), DATA.meta.totalDistrictSchoolsUniverse, 1000, true);
-    animateNumber(document.getElementById('hdr-mapped-units'), 40, 800, true);
+    animateNumber(document.getElementById('hdr-total-schools'), DATA.meta.combined.totalSchoolsCovered, 620, true);
+    animateNumber(document.getElementById('hdr-total-students'), DATA.meta.combined.totalStudentsScreened, 700, true);
+    animateNumber(document.getElementById('hdr-universe-schools'), DATA.meta.totalDistrictSchoolsUniverse, 620, true);
+    animateNumber(document.getElementById('hdr-mapped-units'), 40, 520, true);
 
     requestAnimationFrame(() => {
-      setTimeout(() => {
-        updateDashboardPanels(true);
-      }, 120);
+      updateDashboardPanels(true);
     });
 
     introTimer = setTimeout(() => {
       document.body.classList.remove('is-intro-playing');
-    }, 1750);
+    }, 880);
   }
 
   function init() {

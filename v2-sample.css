@@ -42,13 +42,12 @@ body {
   margin: 0;
   padding: 0;
   background: var(--bg-page);
-  background-image:
-    radial-gradient(circle at 6% 94%, rgba(20, 184, 166, 0.14) 0%, transparent 32%),
-    radial-gradient(circle at 94% 8%, rgba(245, 158, 11, 0.09) 0%, transparent 30%);
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.45;
+  font-weight: 400;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .app-frame {
@@ -104,14 +103,16 @@ body {
 }
 
 .sb-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 700;
   font-size: 0.94rem;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
-  line-height: 1.15;
+  line-height: 1.18;
 }
 
 .sb-sub {
+  font-family: 'Inter', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--teal-deep);
@@ -264,10 +265,11 @@ body {
 
 .headline-row h1 {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: clamp(1.22rem, 1.9vw, 1.56rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
 }
 
 .phase-gradient-pill {
@@ -320,9 +322,9 @@ body {
   border-radius: 10px;
   background: linear-gradient(135deg, #0f766e, #0d9488);
   color: #ffffff;
-  font-family: inherit;
+  font-family: 'Inter', sans-serif;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 8px 14px;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
@@ -406,10 +408,11 @@ body {
 }
 
 .kpi-val {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Manrope', 'Inter', sans-serif;
   font-size: 1.48rem;
   font-weight: 800;
-  line-height: 1.1;
+  letter-spacing: -0.026em;
+  line-height: 1.12;
   font-variant-numeric: tabular-nums;
 }
 
@@ -454,9 +457,9 @@ body {
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-family: inherit;
+  font-family: 'Inter', sans-serif;
   font-size: 0.79rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 5px 11px;
   border-radius: 7px;
   cursor: pointer;
@@ -587,9 +590,9 @@ body {
   border: 1px solid #99f6e4;
   background: var(--teal-soft);
   color: var(--teal-deep);
-  font-family: inherit;
+  font-family: 'Inter', sans-serif;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -632,9 +635,11 @@ body {
 
 .map-head-title h2 {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Manrope', 'Inter', sans-serif;
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .map-mode-badge {
@@ -669,9 +674,9 @@ body[data-view="phase2"] .map-mode-badge {
 .lbl-btn {
   border: none;
   background: transparent;
-  font-family: inherit;
+  font-family: 'Inter', sans-serif;
   font-size: 0.73rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   padding: 4px 9px;
   border-radius: 6px;
@@ -1901,6 +1906,122 @@ body[data-view="phase2"] .map-mode-badge {
   margin-top: auto;
 }
 
+/* ==================== Government Tech Typography System ==================== */
+/* Headings: Manrope (800 title & KPIs, 700 sections) with tight tracking */
+.headline-row h1 {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+}
+
+h2,
+h3,
+.map-head-title h2,
+.ov-top h2,
+.phase-summary-card h3,
+.card-head h3,
+.fp-header h2,
+.cd-head h3,
+.rp-card h3 {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.kpi-val,
+.ov-stat strong,
+.psc-kpis strong,
+.donut-center strong,
+.t5-val,
+.cd-stat strong {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.024em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navigation: Inter SemiBold (600) */
+.nav-item {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Buttons & Filters: Inter SemiBold (600) */
+.view-pill,
+.lbl-btn,
+.download-report-btn,
+.reset-btn,
+.step-btn,
+.clear-btn,
+.psc-btn,
+.psc-link,
+.qt-tab,
+.district-select,
+.search-box,
+.z-btn,
+.ut-pill,
+.close-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* Body Descriptions: Inter Regular (400) */
+.header-sub,
+.fp-header p,
+.rp-card p,
+.dl-card span,
+.tl-summary,
+.psc-sub,
+.sch-meta {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Table Content: Inter Medium (500) + Tabular Numerals */
+.mini-tbl th,
+.full-table th {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-tbl td,
+.full-table td,
+.dl-item small {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Universal Tabular Numerals for Stats, Counts & Map Figures */
+.nav-count,
+.last-updated-pill,
+.eyebrow-dates,
+.ov-count,
+.ov-stat span,
+.share-legend,
+.psc-dates,
+.t5-name,
+.dl-item strong,
+.tt-box strong,
+.tt-box small,
+.tt-foot,
+.sch-badge,
+.col-card-meta,
+.tl-bar-card,
+.schools-count-bar,
+.ut-row,
+.map-lbl-group,
+.svg-leg-lbl,
+.lbl-sub {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ==================== Responsive ==================== */
 @media (max-width: 1200px) {
   .kpi-row {
@@ -1933,13 +2054,41 @@ body[data-view="phase2"] .map-mode-badge {
   }
 }
 
-/* ==================== Storyboard Entrance & Ambient Effects ==================== */
-.ambient-aurora {
+/* ==================== Fluted Frosted Glass Backdrop & GPU-Composited Intro ==================== */
+.glass-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  background: #edf5f6;
+}
+
+.glass-mesh {
+  position: absolute;
+  inset: -6%;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(20, 184, 166, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 86% 12%, rgba(167, 139, 250, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 52% 48%, rgba(224, 242, 254, 0.72) 0%, transparent 56%),
+    radial-gradient(circle at 82% 84%, rgba(245, 158, 11, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(52, 211, 153, 0.20) 0%, transparent 45%),
+    linear-gradient(135deg, #eef7f7 0%, #f5f3ff 52%, #fffbeb 100%);
+}
+
+.glass-flutes {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.56) 0px,
+      rgba(255, 255, 255, 0.14) 7px,
+      rgba(15, 23, 42, 0.025) 12px,
+      rgba(255, 255, 255, 0.36) 15px,
+      rgba(255, 255, 255, 0.56) 16px
+    );
+  opacity: 0.78;
 }
 
 .app-frame {
@@ -1947,200 +2096,114 @@ body[data-view="phase2"] .map-mode-badge {
   z-index: 1;
 }
 
-.aurora-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(72px);
-  opacity: 0.48;
-  will-change: transform;
+/* Frosted Glass Card & Shell Surfaces (inspired by fluted glass UI reference) */
+.sidebar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
 }
 
-.aurora-teal {
-  width: 560px;
-  height: 560px;
-  top: -160px;
-  right: 8%;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.32) 0%, rgba(20, 184, 166, 0) 70%);
-  animation: auroraDriftA 18s ease-in-out infinite alternate;
-}
-
-.aurora-amber {
-  width: 520px;
-  height: 520px;
-  bottom: -140px;
-  right: 18%;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(245, 158, 11, 0) 70%);
-  animation: auroraDriftB 21s ease-in-out infinite alternate;
-}
-
-.aurora-sky {
-  width: 480px;
-  height: 480px;
-  bottom: 10%;
-  left: -120px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 70%);
-  animation: auroraDriftA 24s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes auroraDriftA {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-45px, 32px) scale(1.1); }
-}
-
-@keyframes auroraDriftB {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -36px) scale(1.12); }
-}
-
-.replay-intro-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--border);
-  background: #ffffff;
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 7px 11px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.replay-intro-btn:hover {
-  border-color: var(--teal-mid);
-  color: var(--teal-deep);
-  background: var(--teal-soft);
-}
-
-/* Smooth glass card surfaces & donut transitions */
 .card,
 .top-header,
 .filter-strip {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 4px 18px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 #donut-arc-p1,
 #donut-arc-p2 {
-  transition: stroke-dasharray 0.95s cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke-dasharray 0.62s cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Choreographed Intro Sequence */
+/* Fast GPU-Composited Intro Sequence (transform + opacity only, zero filter:blur jank) */
 @keyframes glassSlideRight {
-  0% { opacity: 0; transform: translateX(-18px); filter: blur(6px); }
-  100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+  0% { opacity: 0; transform: translate3d(-12px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes glassSlideUp {
-  0% { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(8px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-@keyframes logoGlow {
-  0% { transform: scale(0.82); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4); }
-  60% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(13, 148, 136, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
-}
-
-@keyframes sheenSweep {
-  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
-  30% { opacity: 0.55; }
-  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes districtReveal {
-  0% { opacity: 0; transform: scale(0.94); }
+  0% { opacity: 0; transform: scale(0.96); }
   100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes labelPop {
-  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; transform: translate3d(0, 4px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .is-intro-playing .sidebar {
-  animation: glassSlideRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.is-intro-playing .sidebar-logo-wrap {
-  animation: logoGlow 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: glassSlideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .is-intro-playing .top-header {
-  animation: glassSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: glassSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
 }
 
 .is-intro-playing .kpi-card {
-  position: relative;
-  overflow: hidden;
-  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: glassSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.is-intro-playing .kpi-card:nth-child(1) { animation-delay: 0.16s; }
-.is-intro-playing .kpi-card:nth-child(2) { animation-delay: 0.24s; }
-.is-intro-playing .kpi-card:nth-child(3) { animation-delay: 0.32s; }
-.is-intro-playing .kpi-card:nth-child(4) { animation-delay: 0.40s; }
-
-.is-intro-playing .kpi-card::after,
-.is-intro-playing .phase-summary-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  pointer-events: none;
-  animation: sheenSweep 1.05s ease-out 0.55s both;
-}
+.is-intro-playing .kpi-card:nth-child(1) { animation-delay: 0.04s; }
+.is-intro-playing .kpi-card:nth-child(2) { animation-delay: 0.08s; }
+.is-intro-playing .kpi-card:nth-child(3) { animation-delay: 0.12s; }
+.is-intro-playing .kpi-card:nth-child(4) { animation-delay: 0.16s; }
 
 .is-intro-playing .filter-strip {
-  animation: glassSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+  animation: glassSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 
 .is-intro-playing .map-panel {
-  animation: glassSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+  animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 .is-intro-playing .overview-card {
-  animation: glassSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+  animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.20s both;
 }
 
 .is-intro-playing .phase-card-1 {
-  animation: glassSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+  animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
 .is-intro-playing .phase-card-2 {
-  animation: glassSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+  animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 
 .is-intro-playing .bottom-analytics-row > .card:nth-child(1) {
-  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.74s both;
+  animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
 }
 .is-intro-playing .bottom-analytics-row > .card:nth-child(2) {
-  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
+  animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
 }
 .is-intro-playing .bottom-analytics-row > .card:nth-child(3) {
-  animation: glassSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.90s both;
+  animation: glassSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
 }
 
-/* North-to-South Tamil Nadu District Cascade + Floating Label Pop */
+/* Fast North-to-South Tamil Nadu District Cascade + Label Reveal */
 .is-intro-playing #districts-layer .dist-group {
   transform-box: fill-box;
   transform-origin: center;
-  animation: districtReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--cascade-d, 0.5s) both;
+  animation: districtReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) var(--cascade-d, 0.14s) both;
 }
 
 .is-intro-playing .map-lbl-group {
   transform-box: fill-box;
   transform-origin: center;
-  animation: labelPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--label-d, 0.7s) both;
+  animation: labelPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--label-d, 0.24s) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob,
   .map-lbl-bob,
   .is-intro-playing * {
     animation: none !important;
