@@ -606,13 +606,14 @@ body {
 
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(420px, 1.04fr) minmax(420px, 1fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
   gap: 14px;
   align-items: stretch;
 }
 
 /* Map Card */
 .map-panel {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -967,12 +968,14 @@ body[data-view="phase2"] .map-mode-badge {
 
 /* ==================== Right Stack ==================== */
 .right-stack {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
 .overview-card {
+  min-width: 0;
   padding: 15px 18px;
 }
 
@@ -1046,11 +1049,12 @@ body[data-view="phase2"] .map-mode-badge {
 .ov-metrics-strip {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
 .ov-stat {
+  min-width: 0;
   border: 1px solid var(--border);
   background: #f8fafc;
   border-radius: 11px;
@@ -1150,12 +1154,13 @@ body[data-view="phase2"] .map-mode-badge {
 /* Phase Summary Cards */
 .phase-cards-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   flex: 1;
 }
 
 .phase-summary-card {
+  min-width: 0;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -1260,6 +1265,7 @@ body[data-view="phase2"] .map-mode-badge {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .psc-btn {
@@ -1314,15 +1320,18 @@ body[data-view="phase2"] .map-mode-badge {
 /* ==================== Bottom Analytics Row ==================== */
 .bottom-analytics-row {
   display: grid;
-  grid-template-columns: 0.9fr 0.9fr 1.4fr;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 0.98fr) minmax(0, 1.35fr);
   gap: 14px;
+  align-items: stretch;
 }
 
 .chart-card {
+  min-width: 0;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overflow: hidden;
 }
 
 .card-head {
@@ -1352,7 +1361,7 @@ body[data-view="phase2"] .map-mode-badge {
 
 .t5-row {
   display: grid;
-  grid-template-columns: 88px 1fr 34px;
+  grid-template-columns: minmax(0, 82px) minmax(0, 1fr) 32px;
   align-items: center;
   gap: 8px;
   cursor: pointer;
@@ -1396,15 +1405,16 @@ body[data-view="phase2"] .map-mode-badge {
 .donut-layout {
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 10px;
   flex: 1;
+  min-width: 0;
 }
 
 .donut-wrap {
   position: relative;
-  width: 128px;
-  height: 128px;
+  width: 114px;
+  height: 114px;
   flex-shrink: 0;
 }
 
@@ -1438,7 +1448,8 @@ body[data-view="phase2"] .map-mode-badge {
 .donut-legend {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .dl-item {
@@ -1474,6 +1485,7 @@ body[data-view="phase2"] .map-mode-badge {
 
 /* Quick Table Card */
 .quick-table-card {
+  min-width: 0;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -1483,7 +1495,7 @@ body[data-view="phase2"] .map-mode-badge {
 
 .qt-tabs {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 8px;
   flex-wrap: wrap;
@@ -1493,12 +1505,13 @@ body[data-view="phase2"] .map-mode-badge {
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  padding: 5px 10px;
+  padding: 4px 8px;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .qt-tab.is-active {
@@ -1508,23 +1521,24 @@ body[data-view="phase2"] .map-mode-badge {
 
 .qt-tab span {
   opacity: 0.82;
-  font-size: 0.68rem;
+  font-size: 0.67rem;
 }
 
 .qt-body {
   max-height: 185px;
+  overflow-x: auto;
   overflow-y: auto;
 }
 
 .mini-tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
 }
 
 .mini-tbl th {
   text-align: left;
-  padding: 6px 8px;
+  padding: 6px 6px;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -1539,7 +1553,7 @@ body[data-view="phase2"] .map-mode-badge {
 }
 
 .mini-tbl td {
-  padding: 6px 8px;
+  padding: 6px 6px;
   border-bottom: 1px solid #f1f5f9;
 }
 
@@ -2054,41 +2068,13 @@ h3,
   }
 }
 
-/* ==================== Fluted Frosted Glass Backdrop & GPU-Composited Intro ==================== */
+/* ==================== Plain Frosted Glass Backdrop & GPU-Composited Intro ==================== */
 .glass-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
-  background: #edf5f6;
-}
-
-.glass-mesh {
-  position: absolute;
-  inset: -6%;
-  background:
-    radial-gradient(circle at 12% 14%, rgba(20, 184, 166, 0.24) 0%, transparent 46%),
-    radial-gradient(circle at 86% 12%, rgba(167, 139, 250, 0.24) 0%, transparent 44%),
-    radial-gradient(circle at 52% 48%, rgba(224, 242, 254, 0.72) 0%, transparent 56%),
-    radial-gradient(circle at 82% 84%, rgba(245, 158, 11, 0.16) 0%, transparent 44%),
-    radial-gradient(circle at 14% 88%, rgba(52, 211, 153, 0.20) 0%, transparent 45%),
-    linear-gradient(135deg, #eef7f7 0%, #f5f3ff 52%, #fffbeb 100%);
-}
-
-.glass-flutes {
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.56) 0px,
-      rgba(255, 255, 255, 0.14) 7px,
-      rgba(15, 23, 42, 0.025) 12px,
-      rgba(255, 255, 255, 0.36) 15px,
-      rgba(255, 255, 255, 0.56) 16px
-    );
-  opacity: 0.78;
+  background: linear-gradient(160deg, #edf4f6 0%, #f3f6f8 52%, #eef3f5 100%);
 }
 
 .app-frame {
@@ -2096,22 +2082,22 @@ h3,
   z-index: 1;
 }
 
-/* Frosted Glass Card & Shell Surfaces (inspired by fluted glass UI reference) */
+/* Clean Plain Frosted Glass Surfaces */
 .sidebar {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-right: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
+  border-right: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 4px 0 22px rgba(15, 23, 42, 0.04);
 }
 
 .card,
 .top-header,
 .filter-strip {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 4px 18px rgba(15, 23, 42, 0.05),
+    0 4px 16px rgba(15, 23, 42, 0.045),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
