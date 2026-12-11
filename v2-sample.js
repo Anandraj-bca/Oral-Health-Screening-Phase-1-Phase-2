@@ -99,49 +99,68 @@
   }
 
   // ==================== Coverage Map Colors ====================
+  const DEFAULT_MAP_PALETTE = {
+    both: '#0F766E',
+    p1Only: '#34D399',
+    p2Only: '#A7F3D0',
+    none: '#E2E8F0',
+    p1View: '#EBDAB3',
+    p1None: '#FAF4E8',
+    p1Label: 'Warm Sand',
+    p2View: '#D4C7F5',
+    p2None: '#F3F0FC',
+    p2Label: 'Lavender',
+  };
+
+  function getMapPalette() {
+    return window.TN_MAP_PALETTE ? { ...DEFAULT_MAP_PALETTE, ...window.TN_MAP_PALETTE } : DEFAULT_MAP_PALETTE;
+  }
+
   function getDistrictColor(id) {
+    const pal = getMapPalette();
     const s = DATA.unitStats[id];
     const hasP1 = s.p1Schools > 0;
     const hasP2 = s.p2CoveredSchools > 0;
 
     if (state.viewMode === 'phase1') {
-      return hasP1 ? '#EBDAB3' : '#FAF4E8'; // Warm Sand
+      return hasP1 ? pal.p1View : pal.p1None;
     }
     if (state.viewMode === 'phase2') {
-      return hasP2 ? '#D4C7F5' : '#F3F0FC'; // Lavender
+      return hasP2 ? pal.p2View : pal.p2None;
     }
-    // All Data: Coverage Coloring from Mockup
-    if (hasP1 && hasP2) return '#0F766E';
-    if (hasP1) return '#34D399';
-    if (hasP2) return '#A7F3D0';
-    return '#E2E8F0';
+    // All Data: Coverage Coloring
+    if (hasP1 && hasP2) return pal.both;
+    if (hasP1) return pal.p1Only;
+    if (hasP2) return pal.p2Only;
+    return pal.none;
   }
 
   function renderLegendSvg() {
+    const pal = getMapPalette();
     const legTitle = document.getElementById('svg-leg-title');
     const legItems = document.getElementById('svg-leg-items');
     legItems.innerHTML = '';
 
     let rows = [];
     if (state.viewMode === 'phase1') {
-      legTitle.textContent = 'Phase 1 Map (Warm Sand)';
+      legTitle.textContent = `Phase 1 Map (${pal.p1Label})`;
       rows = [
-        { color: '#EBDAB3', label: 'Phase 1 Covered' },
-        { color: '#FAF4E8', label: 'Not Covered' },
+        { color: pal.p1View, label: 'Phase 1 Covered' },
+        { color: pal.p1None, label: 'Not Covered' },
       ];
     } else if (state.viewMode === 'phase2') {
-      legTitle.textContent = 'Phase 2 Map (Lavender)';
+      legTitle.textContent = `Phase 2 Map (${pal.p2Label})`;
       rows = [
-        { color: '#D4C7F5', label: 'Phase 2 Completed' },
-        { color: '#F3F0FC', label: 'Pending Districts' },
+        { color: pal.p2View, label: 'Phase 2 Completed' },
+        { color: pal.p2None, label: 'Pending Districts' },
       ];
     } else {
       legTitle.textContent = 'Screening Coverage';
       rows = [
-        { color: '#0F766E', label: 'Both Phases (P1 & P2)' },
-        { color: '#34D399', label: 'Phase 1 Only (P1)' },
-        { color: '#A7F3D0', label: 'Phase 2 Only (P2)' },
-        { color: '#E2E8F0', label: 'Not Yet Covered' },
+        { color: pal.both, label: 'Both Phases (P1 & P2)' },
+        { color: pal.p1Only, label: 'Phase 1 Only (P1)' },
+        { color: pal.p2Only, label: 'Phase 2 Only (P2)' },
+        { color: pal.none, label: 'Not Yet Covered' },
       ];
     }
 
@@ -520,8 +539,9 @@
       b.setAttribute('aria-selected', String(act));
     });
 
+    const pal = getMapPalette();
     const badge = document.getElementById('map-mode-badge');
-    badge.textContent = mode === 'phase1' ? 'Phase 1 · Warm Sand' : mode === 'phase2' ? 'Phase 2 · Lavender' : 'Coverage View';
+    badge.textContent = mode === 'phase1' ? `Phase 1 · ${pal.p1Label}` : mode === 'phase2' ? `Phase 2 · ${pal.p2Label}` : 'Coverage View';
 
     document.getElementById('btn-map-p1').classList.toggle('is-active', mode === 'phase1');
     document.getElementById('btn-map-p1').textContent = mode === 'phase1' ? 'Showing on Map' : 'View on Map';
@@ -556,6 +576,7 @@
   // ==================== Full Sub-Pages ====================
   function renderFullDistrictsTable() {
     const q = state.distSearch.trim().toLowerCase();
+    const hasCombinedStuCol = Boolean(document.querySelector('#full-districts-table th[data-sort="combinedStudents"]'));
     const rows = allUnits
       .map((u) => ({ u, ...DATA.unitStats[u.id] }))
       .filter((r) => !q || r.u.name.toLowerCase().includes(q))
@@ -567,8 +588,20 @@
 
     const tb = document.getElementById('full-districts-tbody');
     tb.innerHTML = rows
-      .map(
-        (r) => `
+      .map((r) =>
+        hasCombinedStuCol
+          ? `
+      <tr data-id="${r.u.id}">
+        <td><strong>${esc(r.u.name)}</strong>${r.u.type === 'ut' ? ' (UT)' : ''}</td>
+        <td class="num">${fmt(r.totalDistrictSchools)}</td>
+        <td class="num"><strong>${fmt(r.p1Schools)}</strong></td>
+        <td class="num">${fmt(r.p1Students)}</td>
+        <td class="num"><strong>${fmt(r.p2CoveredSchools)}</strong></td>
+        <td class="num">${fmt(r.p2Students)}</td>
+        <td class="num"><strong>${fmt(r.combinedSchools)}</strong></td>
+        <td class="num"><strong>${fmt(r.combinedStudents)}</strong></td>
+      </tr>`
+          : `
       <tr data-id="${r.u.id}">
         <td><strong>${esc(r.u.name)}</strong>${r.u.type === 'ut' ? ' (UT)' : ''}</td>
         <td class="num">${fmt(r.totalDistrictSchools)}</td>
@@ -589,16 +622,41 @@
     );
   }
 
+  function formatCollegeCard(fullName) {
+    const parts = String(fullName || '').split(',').map((s) => s.trim()).filter(Boolean);
+    let title = parts[0] || fullName;
+    const loc = parts.length > 1 ? parts[parts.length - 1] : '';
+    title = title
+      .replace(/\s+(?:&|and)\s+Hospitals?/gi, '')
+      .replace(/Medical college hospital and research institute/i, 'Medical College & Research')
+      .replace(/Postgraduate Institute of Dental Sciences/i, 'PG Institute of Dental Sciences')
+      .replace(/Institute of Dental Science and Research/i, 'Institute of Dental Sciences')
+      .replace(/Dental College and Research Institute/i, 'Dental College & Research');
+    return { title, loc };
+  }
+
   function renderFullColleges() {
     const q = state.collegeSearch.trim().toLowerCase();
     const grid = document.getElementById('colleges-grid');
+    const hasCustomCardStyles = Boolean(document.querySelector('link[href*="v3-preview.css"]'));
     const list = DATA.phase2Colleges.filter((c) => !q || c.name.toLowerCase().includes(q));
     grid.innerHTML = '';
     list.forEach((c) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'col-card' + (state.selectedCollege === c.name ? ' is-active' : '');
-      btn.innerHTML = `<strong>${c.sno}. ${esc(c.name)}</strong><div class="col-card-meta"><span>${fmt(c.schoolsCompleted)} Schools</span><span>${fmt(c.studentsScreened)} Screened</span></div>`;
+      if (hasCustomCardStyles) {
+        const { title, loc } = formatCollegeCard(c.name);
+        btn.innerHTML = `
+          <div class="col-card-top">
+            <span class="col-sno">#${c.sno}</span>
+            ${loc ? `<span class="col-loc">${esc(loc)}</span>` : ''}
+          </div>
+          <strong>${esc(title)}</strong>
+          <div class="col-card-meta"><span>${fmt(c.schoolsCompleted)} Schools</span><span>${fmt(c.studentsScreened)} Screened</span></div>`;
+      } else {
+        btn.innerHTML = `<strong>${c.sno}. ${esc(c.name)}</strong><div class="col-card-meta"><span>${fmt(c.schoolsCompleted)} Schools</span><span>${fmt(c.studentsScreened)} Screened</span></div>`;
+      }
       btn.addEventListener('click', () => {
         state.selectedCollege = state.selectedCollege === c.name ? null : c.name;
         renderFullColleges();
@@ -699,10 +757,10 @@
   }
 
   function exportDistrictsCsv() {
-    const lines = ['District,Type,Total Schools,P1 Schools,P1 Students,P2 Schools,P2 Students,P2 Colleges,Combined Screened'];
+    const lines = ['District,Type,District Schools,P1 Schools,P1 Students,P2 Schools,P2 Students,Total Schools (P1 & P2),Total Students (P1 & P2)'];
     allUnits.forEach((u) => {
       const s = DATA.unitStats[u.id];
-      lines.push(`"${u.name}",${u.type === 'ut' ? 'UT' : 'District'},${s.totalDistrictSchools},${s.p1Schools},${s.p1Students},${s.p2CoveredSchools},${s.p2Students},${s.p2Colleges},${s.combinedSchools}`);
+      lines.push(`"${u.name}",${u.type === 'ut' ? 'UT' : 'District'},${s.totalDistrictSchools},${s.p1Schools},${s.p1Students},${s.p2CoveredSchools},${s.p2Students},${s.combinedSchools},${s.combinedStudents}`);
     });
     downloadCsv('tn-oral-health-districts-summary.csv', lines);
   }
@@ -833,6 +891,19 @@
     });
 
     tnSvg.addEventListener('click', (e) => { if (e.target === tnSvg) selectUnit(null); });
+    window.addEventListener('tn-map-palette-change', () => {
+      const pal = getMapPalette();
+      const badge = document.getElementById('map-mode-badge');
+      if (badge) {
+        badge.textContent =
+          state.viewMode === 'phase1'
+            ? `Phase 1 · ${pal.p1Label}`
+            : state.viewMode === 'phase2'
+              ? `Phase 2 · ${pal.p2Label}`
+              : 'Coverage View';
+      }
+      renderMap();
+    });
   }
 
   let introTimer = null;
